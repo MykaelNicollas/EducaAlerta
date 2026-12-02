@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EducaAlerta · Minha frequência escolar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="arco" aria-hidden="true"></div>
+    <div class="sol" aria-hidden="true"></div>
+    <h1>EducaAlerta</h1>
+    <p>Registre sua presença todo dia e fique de olho nas faltas.</p>
+  </header>
+
+  <main class="layout">
+    <section class="card" aria-labelledby="t-registro">
+      <h2 id="t-registro">Registrar o dia</h2>
+      <form id="form" novalidate>
+        <div class="campo">
+          <label for="data">Data</label>
+          <input type="date" id="data" name="data">
+          <p class="erro" id="erro-data" role="alert"></p>
+        </div>
+
+        <fieldset class="campo">
+          <legend>Como foi o dia?</legend>
+          <div class="opcoes">
+            <label class="opcao presenca"><input type="radio" name="tipo" value="presenca"><span class="emoji" aria-hidden="true">🏫</span><span>Fui à escola</span></label>
+            <label class="opcao falta"><input type="radio" name="tipo" value="falta"><span class="emoji" aria-hidden="true">❌</span><span>Faltei</span></label>
+            <label class="opcao justificada"><input type="radio" name="tipo" value="justificada"><span class="emoji" aria-hidden="true">📄</span><span>Falta justificada</span></label>
+            <label class="opcao sem_aula"><input type="radio" name="tipo" value="sem_aula"><span class="emoji" aria-hidden="true">🌴</span><span>Sem aula hoje</span></label>
+          </div>
+          <p class="erro" id="erro-tipo" role="alert"></p>
+        </fieldset>
+
+        <div class="campo" id="bloco-atividade" hidden>
+          <label for="atividade">Atividades perdidas</label>
+          <textarea id="atividade" rows="2" maxlength="120" placeholder="Ex.: Prova de Matemática, trabalho de História"></textarea>
+          <p class="erro" id="erro-atividade" role="alert"></p>
+        </div>
+
+        <div class="acoes">
+          <button type="button" id="limpar" class="btn secundario">Limpar</button>
+          <button type="submit" class="btn">Salvar registro</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="t-resumo">
+      <h2 id="t-resumo">Minha frequência</h2>
+      <div id="alerta" class="alerta" role="status"></div>
+      <div class="stats" id="stats"></div>
+      <div class="grafico" id="grafico" aria-label="Gráfico de frequência"></div>
+      <p class="legenda">Cada barra mostra seu nível de frequência após o dia (azul: presença, vermelho: falta, amarelo: justificada). Abaixo da linha tracejada, o risco é maior.</p>
+    </section>
+
+    <section class="card" aria-labelledby="t-lembretes">
+      <h2 id="t-lembretes">Lembretes de atividades</h2>
+      <form id="form-lembrete" class="mini-form" novalidate>
+        <div class="campo">
+          <label for="lem-texto">Nova atividade</label>
+          <input type="text" id="lem-texto" maxlength="80" placeholder="Ex.: Entregar trabalho de Geografia">
+          <p class="erro" id="erro-lem-texto" role="alert"></p>
+        </div>
+        <div class="campo">
+          <label for="lem-data">Prazo</label>
+          <input type="date" id="lem-data">
+          <p class="erro" id="erro-lem-data" role="alert"></p>
+        </div>
+        <button type="submit" class="btn btn-bloco">Adicionar lembrete</button>
+      </form>
+      <ul class="lista" id="lembretes"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="t-rel">
+      <h2 id="t-rel">Relatório de desempenho</h2>
+      <fieldset class="campo">
+        <legend>Tipo de relatório</legend>
+        <div class="opcoes compacto">
+          <label class="opcao neutra"><input type="radio" name="rel-tipo" value="semanal" checked><span>Semanal</span></label>
+          <label class="opcao neutra"><input type="radio" name="rel-tipo" value="mensal"><span>Mensal</span></label>
+        </div>
+      </fieldset>
+      <div class="campo">
+        <label for="rel-periodo">Período</label>
+        <select id="rel-periodo"></select>
+      </div>
+      <button type="button" id="gerar-relatorio" class="btn btn-bloco">Gerar relatório</button>
+      <div id="relatorio-saida" class="rel-saida" aria-live="polite"><p class="vazio">Escolha o tipo e o período e clique em "Gerar relatório".</p></div>
+    </section>
+
+    <section class="card" aria-labelledby="t-hist">
+      <h2 id="t-hist">Histórico</h2>
+      <ul class="lista" id="historico"></ul>
+    </section>
+  </main>
+
+  <footer class="rodape">EducaAlerta · feito com 💙❤️ em Pernambuco</footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

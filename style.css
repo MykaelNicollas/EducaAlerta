@@ -1,0 +1,101 @@
+:root{
+  --azul:#2B6CB0; --celeste:#6CACE4; --vermelho:#C8202D; --amarelo:#F2B705;
+  --bg:#F3F8FD; --card:#fff; --ink:#14233B; --mute:#8794A6; --linha:#D6E2F0;
+  --ok:var(--azul); --err:var(--vermelho); --warn:var(--amarelo);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif}
+
+/* Cabeçalho inspirado na bandeira de Pernambuco: azul, faixa branca, faixa vermelha, sol e arco-íris */
+.topo{position:relative;overflow:hidden;color:#fff;text-align:center;padding:28px 16px 52px;background:linear-gradient(135deg,var(--azul),var(--celeste))}
+.topo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24px;background:linear-gradient(#fff 0 8px,var(--vermelho) 8px 24px);z-index:2}
+.topo h1{position:relative;z-index:1;margin:0;font-size:2rem;letter-spacing:.5px}
+.topo p{position:relative;z-index:1;margin:4px 0 0}
+.sol{position:absolute;right:28px;top:16px;width:48px;height:48px;border-radius:50%;background:var(--amarelo);box-shadow:0 0 0 7px rgba(242,183,5,.35),0 0 0 14px rgba(242,183,5,.18)}
+.arco{position:absolute;left:-20px;bottom:-75px;width:170px;height:170px;border-radius:50%;z-index:1;
+  background:radial-gradient(circle,transparent 36%,#E53935 37% 44%,#FB8C00 44% 51%,#FDD835 51% 58%,#43A047 58% 65%,#1E88E5 65% 72%,#8E24AA 72% 79%,transparent 80%)}
+@media (max-width:520px){.arco{display:none}.sol{width:34px;height:34px;right:16px}}
+
+.layout{max-width:1000px;margin:24px auto;padding:0 16px;display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:800px){.layout{grid-template-columns:1fr 1fr;align-items:start}.layout .card:nth-child(5){grid-column:1/-1}}
+
+.card{background:var(--card);border:1px solid var(--linha);border-top:5px solid var(--celeste);border-radius:14px;padding:20px;box-shadow:0 2px 8px rgba(20,35,59,.06)}
+.card:nth-child(2){border-top-color:var(--vermelho)}
+.card:nth-child(3){border-top-color:var(--amarelo)}
+.card:nth-child(4){border-top-color:var(--azul)}
+.card h2{margin:0 0 14px;font-size:1.15rem;color:var(--azul)}
+
+.campo{margin:0 0 14px;padding:0;border:0}
+label,legend{display:block;font-weight:600;margin-bottom:6px;padding:0}
+input[type=date],textarea{width:100%;padding:10px;border:1px solid var(--linha);border-radius:8px;font:inherit;color:inherit;background:#fff}
+input:focus-visible,textarea:focus-visible,button:focus-visible,.opcao:focus-within{outline:3px solid var(--celeste);outline-offset:2px}
+.invalido{border-color:var(--err)!important}
+.erro{color:var(--err);font-size:.88rem;margin:6px 0 0}
+
+/* Opções do dia: 4 cartões em grade 2x2 */
+.opcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opcao{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin:0;padding:14px 8px;min-height:84px;text-align:center;border:2px solid var(--linha);border-radius:12px;cursor:pointer;font-weight:600;background:#fff;transition:transform .1s}
+.opcao:hover{transform:translateY(-2px)}
+.opcao input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.emoji{font-size:1.6rem;line-height:1}
+.opcao.presenca:has(input:checked){border-color:var(--azul);background:#E6F0FA}
+.opcao.falta:has(input:checked){border-color:var(--vermelho);background:#FBE6E8}
+.opcao.justificada:has(input:checked){border-color:var(--amarelo);background:#FFF6D6}
+.opcao.sem_aula:has(input:checked){border-color:var(--mute);background:#EEF1F5}
+
+/* Botões de ação: Limpar (secundário) + Salvar (principal) */
+.acoes{display:flex;gap:10px}
+.btn{flex:2;padding:12px;border:2px solid var(--vermelho);border-radius:10px;background:var(--vermelho);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:#A31A25;border-color:#A31A25}
+.btn.secundario{flex:1;background:#fff;color:var(--azul);border-color:var(--azul)}
+.btn.secundario:hover{background:#E6F0FA}
+
+.alerta{padding:10px 12px;border-radius:8px;font-weight:600;margin-bottom:14px}
+.alerta.ok{background:#E6F0FA;color:#1D4E82}
+.alerta.atencao{background:#FFF4D6;color:#7A5900}
+.alerta.perigo{background:#FBE4E4;color:#9B1C26}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;text-align:center}
+.stat{background:var(--bg);border:1px solid var(--linha);border-radius:10px;padding:8px 4px}
+.stat b{display:block;font-size:1.3rem;color:var(--azul)}
+.stat span{font-size:.78rem;color:#4C5B70}
+
+.grafico{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:6px;height:190px;padding:0 4px;border-bottom:2px solid var(--ink)}
+.coluna{flex:1 1 0;min-width:14px;max-width:64px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.barra{width:100%;border-radius:6px 6px 0 0}
+.valor{height:18px;font-size:.75rem;font-weight:600}
+.dia{height:18px;font-size:.72rem;color:#4C5B70}
+.linha-limite{position:absolute;left:0;right:0;bottom:115px;border-top:2px dashed var(--err);pointer-events:none}
+.linha-limite span{position:absolute;right:0;top:-18px;font-size:.72rem;font-weight:600;color:var(--err)}
+.legenda{font-size:.82rem;color:#4C5B70;margin:8px 0 0}
+.vazio{color:#4C5B70;font-style:italic}
+
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.item{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--linha);border-left-width:6px;border-radius:10px}
+.item .texto{flex:1;min-width:0;overflow-wrap:anywhere}
+.item .texto small{display:block;color:#4C5B70}
+.item.presenca{border-left-color:var(--azul)}.item.falta{border-left-color:var(--vermelho)}
+.item.justificada{border-left-color:var(--amarelo)}.item.sem_aula{border-left-color:var(--mute)}
+.item.feito .texto{text-decoration:line-through;opacity:.6}
+.item input[type=checkbox]{width:20px;height:20px;accent-color:var(--azul)}
+.remover{border:1px solid var(--vermelho);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--vermelho);font:inherit;font-weight:600}
+.remover:hover{background:#FBE4E4}
+
+.rodape{text-align:center;padding:20px 16px 32px;color:#4C5B70;font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);padding:12px 18px;border-radius:10px;color:#fff;font-weight:600;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;z-index:10}
+.toast.mostrar{opacity:1;transform:translate(-50%,0)}
+.toast.sucesso{background:var(--azul)}.toast.erro{background:var(--vermelho)}
+@media (prefers-reduced-motion:reduce){.toast,.opcao{transition:none}.opcao:hover{transform:none}}
+
+/* Lembretes avulsos e relatório */
+input[type=text],select{width:100%;padding:10px;border:1px solid var(--linha);border-radius:8px;font:inherit;color:inherit;background:#fff}
+input[type=text]:focus-visible,select:focus-visible{outline:3px solid var(--celeste);outline-offset:2px}
+.btn-bloco{width:100%}
+.mini-form{margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--linha)}
+.opcoes.compacto .opcao{min-height:48px;flex-direction:row;padding:10px}
+.opcao.neutra:has(input:checked){border-color:var(--azul);background:#E6F0FA}
+.rel-saida{margin-top:16px}
+.rel-saida h3{margin:0 0 10px;color:var(--azul);font-size:1.05rem}
+.pendencias{background:#FFF4D6;color:#5C4300;border-radius:8px;padding:10px 12px;margin:0 0 14px}
+.pendencias ul{margin:6px 0 0;padding-left:18px}
+.sem-pendencias{background:#E6F0FA;color:#1D4E82;border-radius:8px;padding:10px 12px;margin-bottom:14px;font-weight:600}
